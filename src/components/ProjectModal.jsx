@@ -1,18 +1,33 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { X, ArrowUpRight, Github } from "lucide-react";
+import { X, ArrowUpRight, Check, Copy, Github } from "lucide-react";
 import { useLang } from "../i18n/useLang";
 import ScreenshotCarousel from "./ScreenshotCarousel";
 
 const EXIT_MS = 220;
+
+async function writeClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const input = document.createElement("input");
+    input.value = text;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    document.body.removeChild(input);
+  }
+}
 
 export default function ProjectModal({ project, onClose }) {
   const { t, lang } = useLang();
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
   const closeTimer = useRef(null);
+  const copyTimer = useRef(null);
   const closingRef = useRef(false);
   const [entered, setEntered] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [copiedKey, setCopiedKey] = useState("");
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setEntered(true));
@@ -38,7 +53,20 @@ export default function ProjectModal({ project, onClose }) {
     closeTimer.current = setTimeout(onClose, reduce ? 0 : EXIT_MS);
   }, [onClose]);
 
-  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(closeTimer.current);
+      clearTimeout(copyTimer.current);
+    },
+    [],
+  );
+
+  const handleCopy = useCallback(async (key, value) => {
+    await writeClipboard(value);
+    setCopiedKey(key);
+    clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopiedKey(""), 2500);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -69,6 +97,21 @@ export default function ProjectModal({ project, onClose }) {
   }, [requestClose]);
 
   const visible = entered && !closing;
+  const caseEntries = project.caseStudy
+    ? [
+        { key: "problem", label: t("projects.problem"), text: project.caseStudy.problem[lang] },
+        {
+          key: "architecture",
+          label: t("projects.architecture"),
+          text: project.caseStudy.architecture[lang],
+        },
+        {
+          key: "challenge",
+          label: t("projects.challenge"),
+          text: project.caseStudy.challenge[lang],
+        },
+      ]
+    : [];
 
   return (
     <div
@@ -84,7 +127,7 @@ export default function ProjectModal({ project, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
-        className={`relative max-h-[90vh] w-full max-w-2xl space-y-6 overflow-y-auto border border-edge-strong bg-panel p-6 transition-[opacity,scale] duration-[220ms] ease-[var(--ease-out)] sm:p-8 ${
+        className={`relative max-h-[90vh] w-full max-w-3xl space-y-6 overflow-y-auto border border-edge-strong bg-panel p-6 transition-[opacity,scale] duration-[220ms] ease-[var(--ease-out)] sm:p-8 ${
           visible ? "scale-100 opacity-100" : "scale-[0.98] opacity-0"
         }`}
       >
@@ -99,7 +142,10 @@ export default function ProjectModal({ project, onClose }) {
             >
               {project.title}
             </h3>
-            <p className="font-mono text-xs text-dim">{project.type[lang]}</p>
+            <p className="font-mono text-xs text-dim">
+              {project.type[lang]}
+              {project.role?.[lang] ? ` · ${project.role[lang]}` : ""}
+            </p>
           </div>
           <button
             ref={closeButtonRef}
@@ -118,8 +164,125 @@ export default function ProjectModal({ project, onClose }) {
           title={project.title}
         />
 
-        <div className="space-y-4 text-sm leading-relaxed text-dim">
+        <div className="space-y-5 text-sm leading-relaxed text-dim">
           <p>{project.description[lang]}</p>
+
+          {caseEntries.length > 0 && (
+            <div className="space-y-3 border-t border-edge pt-4">
+              <h4 className="font-mono text-xs uppercase tracking-wider text-ink">
+                {t("projects.caseStudyTitle")}
+              </h4>
+              <dl className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                {caseEntries.map((entry) => (
+                  <div
+                    key={entry.key}
+                    className="border border-edge bg-panel-soft p-4"
+                  >
+                    <dt className="font-mono text-[10px] uppercase tracking-widest text-brand-bright">
+                      {entry.label}
+                    </dt>
+                    <dd className="mt-2 text-xs leading-relaxed text-dim">
+                      {entry.text}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+
+          {project.demoAccess && (
+            <div className="space-y-3 border border-edge-strong bg-panel-soft p-4">
+              <div>
+                <h4 className="font-mono text-xs uppercase tracking-wider text-ink">
+                  {t("projects.demoTitle")}
+                </h4>
+                <p className="mt-1 font-mono text-[11px] text-dim">
+                  {project.demoAccess.note[lang]}
+                </p>
+              </div>
+
+              <div className="divide-y divide-edge border border-edge bg-panel">
+                {project.demoAccess.accounts.map((account) => {
+                  const idKey = `${account.role.en}-id`;
+                  const secretKey = `${account.role.en}-secret`;
+                  const showIdCopy = account.identifier !== "PIN";
+                  return (
+                    <div
+                      key={account.role.en}
+                      className="flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <p className="font-mono text-xs font-semibold text-ink">
+                        {account.role[lang]}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {showIdCopy ? (
+                          <button
+                            type="button"
+                            onClick={() => handleCopy(idKey, account.identifier)}
+                            aria-label={t("projects.copyAria", {
+                              value: account.identifier,
+                            })}
+                            className="flex min-h-11 items-center gap-2 border border-edge bg-panel-soft px-3 font-mono text-xs text-ink transition-colors hover:border-brand"
+                          >
+                            <span className="truncate">{account.identifier}</span>
+                            {copiedKey === idKey ? (
+                              <Check
+                                size={13}
+                                className="shrink-0 text-ok"
+                                aria-hidden="true"
+                              />
+                            ) : (
+                              <Copy
+                                size={13}
+                                className="shrink-0 text-dim"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
+                        ) : (
+                          <span className="font-mono text-[11px] uppercase tracking-wider text-dim">
+                            {account.identifier}
+                          </span>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(secretKey, account.secret)}
+                          aria-label={t("projects.copyAria", {
+                            value: account.secret,
+                          })}
+                          className="flex min-h-11 items-center gap-2 border border-edge bg-panel-soft px-3 font-mono text-xs text-ink transition-colors hover:border-brand"
+                        >
+                          <span>{account.secret}</span>
+                          {copiedKey === secretKey ? (
+                            <Check
+                              size={13}
+                              className="shrink-0 text-ok"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <Copy
+                              size={13}
+                              className="shrink-0 text-dim"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div aria-live="polite" className="min-h-[1rem]">
+                {copiedKey && (
+                  <p className="font-mono text-[11px] text-ok">
+                    {t("projects.copiedValue")}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
 
           <div>
             <h4 className="mb-2 font-mono text-xs uppercase tracking-wider text-ink">

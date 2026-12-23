@@ -142,6 +142,8 @@ export default function ScreenshotCarousel({
                     ? shot.alt
                     : (shot.alt?.[lang] ?? shot.alt?.en ?? "")
                 }
+                width="1280"
+                height="800"
                 className="pointer-events-none h-full w-full object-cover object-top"
                 loading={i === 0 ? "eager" : "lazy"}
                 draggable={false}
