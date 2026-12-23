@@ -48,7 +48,7 @@ export default function Hero({ onNavigate }) {
             <span className="flex items-center self-center px-6 py-3 font-mono text-xs font-semibold tracking-wider text-ink">
               {t("hero.workCta")}
             </span>
-            <span className="flex items-center justify-center self-stretch bg-brand px-3 text-white transition-colors group-hover:bg-brand-bright">
+            <span className="flex items-center justify-center self-stretch bg-brand px-3 text-white transition-colors group-hover:bg-brand-hover">
               <ArrowRight size={16} aria-hidden="true" />
             </span>
           </button>

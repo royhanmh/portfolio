@@ -334,7 +334,7 @@ export default function ProjectModal({ project, onClose }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t("projects.live")}: ${project.title} (opens in new tab)`}
-              className="flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap bg-brand px-2.5 py-2.5 font-mono text-[10px] font-semibold text-white transition-colors hover:bg-brand-bright min-[360px]:px-3 min-[360px]:text-[11px] sm:flex-none sm:gap-1.5 sm:px-5 sm:text-xs"
+              className="flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap bg-brand px-2.5 py-2.5 font-mono text-[10px] font-semibold text-white transition-colors hover:bg-brand-hover min-[360px]:px-3 min-[360px]:text-[11px] sm:flex-none sm:gap-1.5 sm:px-5 sm:text-xs"
             >
               {t("projects.live")} <ArrowUpRight size={14} aria-hidden="true" />
             </a>

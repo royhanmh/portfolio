@@ -7,10 +7,11 @@
   --panel: #ffffff;
   --panel-soft: #eef2f8;
   --edge: #d7dfee;
-  --edge-strong: #b9c5da;
+  --edge-strong: #7d8ca5;
   --ink: #1c2637;
   --dim: #3d4a63;
   --brand: #2563eb;
+  --brand-hover: #1d4ed8;
   --brand-bright: #1d4ed8;
   --brand-soft: #dbe6fb;
   --ok: #047857;
@@ -23,10 +24,11 @@
   --panel: #0f1524;
   --panel-soft: #131b2e;
   --edge: #223052;
-  --edge-strong: #35486f;
+  --edge-strong: #597099;
   --ink: #e8edf6;
   --dim: #9aa7bd;
-  --brand: #3b82f6;
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
   --brand-bright: #6ea8ff;
   --brand-soft: #16233f;
   --ok: #34d399;
@@ -46,6 +48,7 @@
   --color-ink: var(--ink);
   --color-dim: var(--dim);
   --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
   --color-brand-bright: var(--brand-bright);
   --color-brand-soft: var(--brand-soft);
   --color-ok: var(--ok);
@@ -97,6 +100,10 @@
 
   button {
     cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
   }
 
   :focus-visible {

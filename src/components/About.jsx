@@ -41,7 +41,7 @@ export default function About({ onNavigate }) {
               </span>
               <span
                 aria-hidden="true"
-                className="flex items-center justify-center self-stretch bg-brand px-3 text-white transition-colors group-hover:bg-brand-bright"
+                className="flex items-center justify-center self-stretch bg-brand px-3 text-white transition-colors group-hover:bg-brand-hover"
               >
                 <Terminal size={16} aria-hidden="true" />
               </span>

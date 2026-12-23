@@ -86,7 +86,7 @@ export default function ContactSection() {
               href={`mailto:${PROFILE.email}`}
               aria-label={t("contact.sendEmail", { email: PROFILE.email })}
               title={t("contact.sendEmail", { email: PROFILE.email })}
-              className="flex h-11 w-11 shrink-0 items-center justify-center bg-brand text-white transition-colors hover:bg-brand-bright"
+              className="flex h-11 w-11 shrink-0 items-center justify-center bg-brand text-white transition-colors hover:bg-brand-hover"
             >
               <ArrowRight size={16} aria-hidden="true" />
             </a>
