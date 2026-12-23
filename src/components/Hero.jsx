@@ -12,7 +12,7 @@ export default function Hero({ onNavigate }) {
   return (
     <section
       id="home"
-      className="relative flex min-h-[80vh] flex-col items-center justify-between gap-12 pt-6 md:flex-row"
+      className="relative flex flex-col items-center justify-between gap-12 pt-6 md:min-h-[80dvh] md:flex-row"
     >
       <div className="hidden flex-col items-center gap-4 lg:flex">
         <span className="rotate-90 font-mono text-[10px] uppercase tracking-widest text-brand-bright">

@@ -1,6 +1,4 @@
-// Brand icons for the tech stack. Each icon is the technology's own mark,
-// so relevance is inherent (R-04). Monogram tiles follow the official
-// badge style for tools without a simple glyph.
+// Brand marks and monogram tiles for tools without a simple glyph.
 
 function reactIcon() {
   return (

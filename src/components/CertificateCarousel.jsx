@@ -14,9 +14,7 @@ const pad = (n) => String(n).padStart(2, "0");
 export default function CertificateCarousel() {
   const { t, lang } = useLang();
   const total = CERTIFICATES.length;
-  // Extended loop track of 3 * total slides: the real window spans
-  // [minReal..maxReal], so every real position and one step beyond it in
-  // either direction always has full neighbors during fast swipes.
+  // 3 * total track keeps [minReal..maxReal] buffered on both sides for looping.
   const minReal = total > 1 ? total : 0;
   const maxReal = total > 1 ? total * 2 - 1 : 0;
   const [pos, setPos] = useState(() => (CERTIFICATES.length > 1 ? CERTIFICATES.length : 0));
@@ -47,9 +45,7 @@ export default function CertificateCarousel() {
     return () => query.removeEventListener?.("change", onChange);
   }, []);
 
-  // Seamless loop: positions outside [minReal..maxReal] mirror a real
-  // position, so snapping back is invisible. Effect cleanup clears the
-  // pending jump if the user swipes again mid-window.
+  // Mirror clones outside [minReal..maxReal] snap invisibly back inside.
   useEffect(() => {
     if (total < 2) return;
     if (pos < minReal || pos > maxReal) {

@@ -3,10 +3,7 @@ import { useEffect, useRef } from "react";
 const MAX_DPR = 2;
 const FRAME_MS = 1000 / 60;
 
-// Splits the hero backdrop into two stackable layers so the portrait can sit
-// between them: mesh grid at the very bottom, drifting particles above the
-// photo. mode "mesh" draws the static grid once per resize; mode "particles"
-// runs the dot loop on a transparent surface.
+// mode "mesh" draws the static grid behind the portrait; "particles" drifts above it.
 export default function useCanvasMesh(mode = "full") {
   const canvasRef = useRef(null);
 

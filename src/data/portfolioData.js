@@ -261,10 +261,8 @@ export const PROJECTS = [
   },
 ];
 
-// Certificates. All `image` files are real scanned documents in src/assets/certs.
-// `title` is the official credential name as issued, so it is not localized
-// (BadgeRow titles work the same way). `issued` is the date printed on the
-// credential; an empty value hides the date rather than guessing (R-38).
+// Official scanned credentials. Titles stay in English as issued;
+// an empty `issued` value hides the date.
 export const CERTIFICATES = [
   {
     id: "01",
@@ -304,9 +302,7 @@ export const CERTIFICATES = [
   },
 ];
 
-// Real records from the public Credly profile
-// (https://www.credly.com/users/muhammad-zaynurroyhan/badges).
-// Badge titles are official credential names, so they are not localized.
+// Public Credly badges; titles stay in English as issued.
 export const CREDLY_PROFILE =
   "https://www.credly.com/users/muhammad-zaynurroyhan/badges";
 

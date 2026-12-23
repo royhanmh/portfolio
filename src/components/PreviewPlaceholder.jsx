@@ -1,8 +1,7 @@
 import { Timer, ShoppingCart, Store } from "lucide-react";
 import { useLang } from "../i18n/useLang";
 
-// Placeholder preview frames. Real screenshots replace these later
-// (R-23: honest placeholder, never disguised as final).
+// Fallback frame shown only when a project has no screenshots.
 const ACCENTS = {
   pos: { icon: Store, label: "PADIPOS / POS SYSTEM" },
   timer: { icon: Timer, label: "TEMPO / TIMER WORKSPACE" },

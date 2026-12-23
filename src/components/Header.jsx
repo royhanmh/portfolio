@@ -32,9 +32,7 @@ export default function Header({ activeSection, onNavigate }) {
       return;
     }
     setMenuOpen(false);
-    // The mobile menu lives in normal flow inside the sticky header, so
-    // closing it shifts every section upward. Scroll only after the
-    // collapse commits, otherwise smooth-scroll lands off target.
+    // Wait for the mobile drawer collapse to commit before scrolling.
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => {
       onNavigate(id);
