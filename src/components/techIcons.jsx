@@ -31,6 +31,47 @@ function javaScriptIcon() {
   );
 }
 
+function typeScriptIcon() {
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-8 w-8 items-end justify-end bg-[#3178C6] p-1 text-xs font-bold text-white"
+    >
+      TS
+    </div>
+  );
+}
+
+function jwtRbacIcon() {
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-8 w-8 items-center justify-center border border-brand-bright font-mono text-[9px] font-bold text-brand-bright"
+    >
+      JWT
+    </div>
+  );
+}
+
+function cloudinaryIcon() {
+  return (
+    <svg
+      className="h-8 w-8 text-brand-bright"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 7.1 8.5 4 4 0 0 0 6.5 19Z" />
+      <path d="M12 16v-5" />
+      <path d="m9.5 13.5 2.5-2.5 2.5 2.5" />
+    </svg>
+  );
+}
+
 function tailwindIcon() {
   return (
     <svg className="h-8 w-8 text-[#38BDF8]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -101,12 +142,15 @@ function restApiIcon() {
 
 export const TECH_ICONS = {
   React: reactIcon,
+  TypeScript: typeScriptIcon,
   JavaScript: javaScriptIcon,
   "Tailwind CSS": tailwindIcon,
   "Node.js": nodeIcon,
   "Express.js": expressIcon,
   MySQL: mySQLIcon,
   PostgreSQL: postgreSQLIcon,
+  "JWT / RBAC": jwtRbacIcon,
+  Cloudinary: cloudinaryIcon,
   Git: gitIcon,
   "REST APIs": restApiIcon,
 };

@@ -236,14 +236,17 @@ export const STATS = [
   { key: "location", icon: "mapPin", value: "ID" },
 ];
 
-export const TECH_STACK = [
-  "React",
-  "JavaScript",
-  "Tailwind CSS",
-  "Node.js",
-  "Express.js",
-  "PostgreSQL",
-  "MySQL",
-  "Git",
-  "REST APIs",
+export const TECH_GROUPS = [
+  {
+    key: "frontend",
+    items: ["React", "TypeScript", "JavaScript", "Tailwind CSS"],
+  },
+  {
+    key: "backend",
+    items: ["Node.js", "Express.js", "PostgreSQL", "MySQL"],
+  },
+  {
+    key: "tools",
+    items: ["JWT / RBAC", "REST APIs", "Cloudinary", "Git"],
+  },
 ];

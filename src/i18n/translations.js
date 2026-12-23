@@ -92,8 +92,14 @@ export const translations = {
         location: "BASED IN SUKABUMI, WEST JAVA",
       },
     },
+    techGroups: {
+      frontend: "FRONTEND",
+      backend: "BACKEND & DATA",
+      tools: "AUTH, STORAGE & TOOLS",
+    },
     techDesc: {
       React: "Frontend framework",
+      TypeScript: "Typed JavaScript",
       JavaScript: "Core language",
       "Tailwind CSS": "Styling",
       nodejs: "Runtime",
@@ -102,6 +108,8 @@ export const translations = {
       Git: "Version control",
       "REST APIs": "Integration",
       PostgreSQL: "Database",
+      jwtRbac: "Auth & roles",
+      Cloudinary: "Object storage",
     },
     contact: {
       headingA: "Have a project in mind?",
@@ -211,8 +219,14 @@ export const translations = {
         location: "BERDOMISILI DI SUKABUMI, JAWA BARAT",
       },
     },
+    techGroups: {
+      frontend: "FRONTEND",
+      backend: "BACKEND & DATA",
+      tools: "AUTENTIKASI, STORAGE & ALAT",
+    },
     techDesc: {
       React: "Framework frontend",
+      TypeScript: "JavaScript bertipe",
       JavaScript: "Bahasa utama",
       "Tailwind CSS": "Styling",
       nodejs: "Runtime",
@@ -221,6 +235,8 @@ export const translations = {
       Git: "Kontrol versi",
       "REST APIs": "Integrasi",
       PostgreSQL: "Basis data",
+      jwtRbac: "Autentikasi & peran",
+      Cloudinary: "Object storage",
     },
     contact: {
       headingA: "Ada ide proyek?",
