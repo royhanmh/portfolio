@@ -74,10 +74,14 @@ export default function Header({ activeSection, onNavigate }) {
           className="hidden items-center gap-8 font-mono text-xs tracking-wider md:flex"
         >
           {NAV_ITEMS.map((nav) => (
-            <button
+            <a
               key={nav.id}
-              type="button"
-              onClick={() => handleNavigate(nav.id)}
+              href={`#${nav.id}`}
+              data-press
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigate(nav.id);
+              }}
               aria-current={activeSection === nav.id ? "page" : undefined}
               className={`border-b-2 py-1 transition-colors ${
                 activeSection === nav.id
@@ -86,7 +90,7 @@ export default function Header({ activeSection, onNavigate }) {
               }`}
             >
               {t(`nav.${nav.id}`)}
-            </button>
+            </a>
           ))}
         </nav>
 
@@ -145,10 +149,14 @@ export default function Header({ activeSection, onNavigate }) {
         className={`${menuOpen ? "" : "hidden"} border-b border-edge bg-panel px-6 py-4 font-mono text-xs md:hidden`}
       >
         {NAV_ITEMS.map((nav) => (
-          <button
+          <a
             key={nav.id}
-            type="button"
-            onClick={() => handleNavigate(nav.id)}
+            href={`#${nav.id}`}
+            data-press
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavigate(nav.id);
+            }}
             aria-current={activeSection === nav.id ? "page" : undefined}
             className={`block min-h-[44px] w-full border-l-2 py-3 pl-3 text-left transition-colors ${
               activeSection === nav.id
@@ -157,7 +165,7 @@ export default function Header({ activeSection, onNavigate }) {
             }`}
           >
             {t(`nav.${nav.id}`)}
-          </button>
+          </a>
         ))}
       </div>
     </header>
