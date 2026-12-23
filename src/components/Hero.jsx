@@ -1,4 +1,5 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Award, Github, Linkedin, Mail } from "lucide-react";
+import { CREDLY_PROFILE } from "../data/portfolioData";
 import useCanvasMesh from "../hooks/useCanvasMesh";
 import { useLang } from "../i18n/useLang";
 import profileAvatar from "../assets/profile-avatar-512.webp";
@@ -41,11 +42,11 @@ export default function Hero({ onNavigate }) {
         <div className="flex flex-wrap items-center gap-4 pt-4">
           <button
             type="button"
-            onClick={() => onNavigate("contact")}
+            onClick={() => onNavigate("work")}
             className="group flex min-h-11 items-center justify-center border border-edge-strong bg-panel text-center transition-colors hover:border-brand"
           >
             <span className="flex items-center self-center px-6 py-3 font-mono text-xs font-semibold tracking-wider text-ink">
-              {t("hero.contact")}
+              {t("hero.workCta")}
             </span>
             <span className="flex items-center justify-center self-stretch bg-brand px-3 text-white transition-colors group-hover:bg-brand-bright">
               <ArrowRight size={16} aria-hidden="true" />
@@ -63,6 +64,65 @@ export default function Hero({ onNavigate }) {
             <span aria-hidden="true" className="ml-1.5 text-[10px]">↗</span>
           </a>
         </div>
+
+        <ul
+          className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1"
+          aria-label={t("hero.quickLinks")}
+        >
+          <li>
+            <a
+              href="https://github.com/royhanmh"
+              data-press
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub (opens in new tab)"
+              className="flex min-h-11 items-center gap-1.5 font-mono text-xs text-dim transition-colors hover:text-ink"
+            >
+              <Github size={14} aria-hidden="true" />
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://linkedin.com/in/royhanmh"
+              data-press
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn (opens in new tab)"
+              className="flex min-h-11 items-center gap-1.5 font-mono text-xs text-dim transition-colors hover:text-ink"
+            >
+              <Linkedin size={14} aria-hidden="true" />
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a
+              href={CREDLY_PROFILE}
+              data-press
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Credly (opens in new tab)"
+              className="flex min-h-11 items-center gap-1.5 font-mono text-xs text-dim transition-colors hover:text-ink"
+            >
+              <Award size={14} aria-hidden="true" />
+              Credly
+            </a>
+          </li>
+          <li>
+            <a
+              href="#contact"
+              data-press
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("contact");
+              }}
+              className="flex min-h-11 items-center gap-1.5 font-mono text-xs text-dim transition-colors hover:text-ink"
+            >
+              <Mail size={14} aria-hidden="true" />
+              {t("hero.emailLink")}
+            </a>
+          </li>
+        </ul>
       </div>
 
       <div className="relative flex w-full max-w-md flex-1 items-center justify-center">
@@ -79,9 +139,12 @@ export default function Hero({ onNavigate }) {
             style={{ zIndex: 1 }}
           />
 
-          <div className="relative z-10 flex items-center justify-between border-b border-edge pb-2 font-mono text-[10px] text-dim">
-            <span>&lt;CODE&gt;</span>
-            <span>PORTFOLIO</span>
+          <div className="relative z-10 flex items-center justify-between gap-2 border-b border-edge pb-2 font-mono text-[10px] text-dim">
+            <span className="flex items-center gap-2 text-ink">
+              <span className="h-2 w-2 shrink-0 bg-ok" aria-hidden="true" />
+              {t("hero.status")}
+            </span>
+            <span>{t("hero.frameTag")}</span>
           </div>
 
           <div className="relative my-10 self-center sm:my-16">
@@ -121,9 +184,9 @@ export default function Hero({ onNavigate }) {
             </div>
           </div>
 
-          <div className="relative z-10 flex items-center justify-between border-t border-edge pt-2 font-mono text-[10px] text-dim">
+          <div className="relative z-10 flex items-center justify-between gap-2 border-t border-edge pt-2 font-mono text-[10px] text-dim">
             <span>SUKABUMI, ID</span>
-            <span>&lt;/DESIGN&gt;</span>
+            <span>{t("hero.stackSummary")}</span>
           </div>
 
           <span
