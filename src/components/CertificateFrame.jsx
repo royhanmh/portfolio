@@ -32,6 +32,8 @@ export default function CertificateFrame({
         <img
           src={certificate.image}
           alt={t("certificates.imageAlt", { title: certificate.title })}
+          width="1200"
+          height="800"
           className={`h-full w-full ${
             fit === "contain" ? "object-contain" : "object-cover object-top"
           }`}

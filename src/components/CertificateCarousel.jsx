@@ -13,10 +13,13 @@ const pad = (n) => String(n).padStart(2, "0");
 
 export default function CertificateCarousel() {
   const { t, lang } = useLang();
-  // Extended loop track of 9 slides: every position in the real window
-  // (3..5) and one step beyond it in either direction always has full
-  // neighbors, so fast repeated swipes can never expose a blank slot.
-  const [pos, setPos] = useState(3);
+  const total = CERTIFICATES.length;
+  // Extended loop track of 3 * total slides: the real window spans
+  // [minReal..maxReal], so every real position and one step beyond it in
+  // either direction always has full neighbors during fast swipes.
+  const minReal = total > 1 ? total : 0;
+  const maxReal = total > 1 ? total * 2 - 1 : 0;
+  const [pos, setPos] = useState(() => (CERTIFICATES.length > 1 ? CERTIFICATES.length : 0));
   const [wide, setWide] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -29,11 +32,11 @@ export default function CertificateCarousel() {
   const moves = useRef([]);
   const jumpTimer = useRef(null);
 
-  const total = CERTIFICATES.length;
   // Desktop (lg): 3 full cards side by side. Mobile: one card + peeks.
   const basis = wide ? 100 / 3 : 70;
-  // Track position 3 maps to real certificate 0.
-  const activeIndex = (((pos - 3) % total) + total) % total;
+  // Track position minReal maps to real certificate 0.
+  const activeIndex =
+    total > 0 ? (((pos - minReal) % total) + total) % total : 0;
   const active = CERTIFICATES[activeIndex];
 
   useEffect(() => {
@@ -44,14 +47,17 @@ export default function CertificateCarousel() {
     return () => query.removeEventListener?.("change", onChange);
   }, []);
 
-  // Seamless loop: positions outside 2..4 show an arrangement identical to a
-  // real position, so snapping back is invisible. The effect cleanup clears
-  // the pending jump if the user swipes again mid-window.
+  // Seamless loop: positions outside [minReal..maxReal] mirror a real
+  // position, so snapping back is invisible. Effect cleanup clears the
+  // pending jump if the user swipes again mid-window.
   useEffect(() => {
-    if (pos < 3 || pos > 5) {
+    if (total < 2) return;
+    if (pos < minReal || pos > maxReal) {
       jumpTimer.current = setTimeout(() => {
         setJumping(true);
-        setPos((cur) => (cur < 3 ? cur + total : cur > 5 ? cur - total : cur));
+        setPos((cur) =>
+          cur < minReal ? cur + total : cur > maxReal ? cur - total : cur,
+        );
       }, TRANSITION_MS + 30);
       return () => clearTimeout(jumpTimer.current);
     }
@@ -59,7 +65,7 @@ export default function CertificateCarousel() {
       const id = setTimeout(() => setJumping(false), 30);
       return () => clearTimeout(id);
     }
-  }, [pos, total, jumping]);
+  }, [pos, total, minReal, maxReal, jumping]);
 
   // A navigation that lands mid-jump flushes the pending snap first, so no
   // input is ever swallowed inside the normalization window.
@@ -72,14 +78,15 @@ export default function CertificateCarousel() {
     if (total < 2) return;
     if (jumping) flushJump();
     setPos((cur) => {
-      const base = cur < 3 ? cur + total : cur > 5 ? cur - total : cur;
+      const base =
+        cur < minReal ? cur + total : cur > maxReal ? cur - total : cur;
       return base + delta;
     });
   };
   const goTo = (i) => {
     if (total < 2) return;
     if (jumping) flushJump();
-    setPos(i + 3);
+    setPos(i + minReal);
   };
 
   const onKeyDown = (e) => {
@@ -143,9 +150,13 @@ export default function CertificateCarousel() {
 
   if (total === 0 || !active) return null;
 
-  const order = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(
-    (trackPos) => (((trackPos - 3) % total) + total) % total,
-  );
+  const order =
+    total < 2
+      ? [0]
+      : Array.from(
+          { length: total * 3 },
+          (_, trackPos) => (((trackPos - minReal) % total) + total) % total,
+        );
   const animating = isDragging || jumping;
 
   return (
@@ -172,7 +183,8 @@ export default function CertificateCarousel() {
         >
           {order.map((realIndex, trackPos) => {
             const certificate = CERTIFICATES[realIndex];
-            const isClone = trackPos < 3 || trackPos > 5;
+            const isClone =
+              total >= 2 && (trackPos < minReal || trackPos > maxReal);
             const focused = trackPos === pos;
             return (
               <div
