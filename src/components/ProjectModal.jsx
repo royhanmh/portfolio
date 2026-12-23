@@ -319,11 +319,11 @@ export default function ProjectModal({ project, onClose }) {
           )}
         </div>
 
-        <div className="flex shrink-0 flex-wrap justify-end gap-3 border-t border-edge bg-panel px-6 py-3.5 sm:px-7">
+        <div className="flex shrink-0 flex-nowrap items-center justify-between gap-1.5 border-t border-edge bg-panel px-3 py-3.5 sm:justify-end sm:gap-3 sm:px-7">
           <button
             type="button"
             onClick={requestClose}
-            className="min-h-[44px] border border-edge-strong px-5 py-2.5 font-mono text-xs text-dim transition-colors hover:text-ink"
+            className="min-h-[44px] shrink-0 whitespace-nowrap border border-edge-strong px-2.5 py-2.5 font-mono text-[10px] text-dim transition-colors hover:text-ink min-[360px]:px-3 min-[360px]:text-[11px] sm:px-5 sm:text-xs"
           >
             {t("projects.close")}
           </button>
@@ -334,7 +334,7 @@ export default function ProjectModal({ project, onClose }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t("projects.live")}: ${project.title} (opens in new tab)`}
-              className="flex min-h-[44px] items-center gap-1.5 bg-brand px-5 py-2.5 font-mono text-xs font-semibold text-white transition-colors hover:bg-brand-bright"
+              className="flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap bg-brand px-2.5 py-2.5 font-mono text-[10px] font-semibold text-white transition-colors hover:bg-brand-bright min-[360px]:px-3 min-[360px]:text-[11px] sm:flex-none sm:gap-1.5 sm:px-5 sm:text-xs"
             >
               {t("projects.live")} <ArrowUpRight size={14} aria-hidden="true" />
             </a>
@@ -345,9 +345,12 @@ export default function ProjectModal({ project, onClose }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${t("projects.github")}: ${project.title} (opens in new tab)`}
-            className="flex min-h-[44px] items-center gap-1.5 border border-edge-strong px-5 py-2.5 font-mono text-xs text-ink transition-colors hover:border-brand"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 whitespace-nowrap border border-edge-strong px-2.5 py-2.5 font-mono text-[10px] text-ink transition-colors hover:border-brand min-[360px]:px-3 min-[360px]:text-[11px] sm:gap-1.5 sm:px-5 sm:text-xs"
           >
-            <Github size={14} aria-hidden="true" /> {t("projects.github")}
+            <Github size={14} aria-hidden="true" />
+            <span className="hidden min-[360px]:inline">
+              {t("projects.github")}
+            </span>
           </a>
         </div>
       </div>
