@@ -56,7 +56,7 @@ export const PROJECTS = [
     },
     description: {
       en: "Role-based point of sale separating admin catalog and reporting from cashier checkout. Uses Express 5, PostgreSQL, HttpOnly JWT cookies, and Cloudinary image storage.",
-      id: "Point of sale berbasis peran yang memisahkan katalog dan laporan admin dari transaksi kasir. Dibangun dengan Express 5, PostgreSQL, cookie JWT HttpOnly, dan penyimpanan gambar Cloudinary.",
+      id: "Point of sale berbasis peran yang memisahkan katalog dan laporan admin dari transaksi kasir. Aplikasi ini memakai Express 5, PostgreSQL, cookie JWT HttpOnly, dan Cloudinary untuk gambar produk.",
     },
     tags: ["React", "Express.js", "PostgreSQL", "JWT / RBAC", "Cloudinary"],
     liveUrl: "https://padipos.vercel.app/",
@@ -72,7 +72,7 @@ export const PROJECTS = [
         id: "React 19 + REST API Express 5, PostgreSQL + migrasi/seed Sequelize, validasi Joi, bcryptjs, cookie JWT HttpOnly, unggah Cloudinary, dan ekspor PDF/XLSX.",
       },
       challenge: {
-        en: "Enforcing RBAC across /dashboard/* and /kasir/* routes and API middlewares, restoring sessions on refresh, creating inactive admins without overwriting cookies, and wiring Cloudinary.",
+        en: "Enforcing RBAC across /dashboard/* and /kasir/* routes and API middleware, restoring sessions on refresh, creating inactive admins without overwriting cookies, and wiring Cloudinary.",
         id: "Menerapkan RBAC di rute /dashboard/* dan /kasir/* beserta middleware API, menjaga sesi saat refresh, membuat admin baru tanpa menimpa cookie, dan integrasi Cloudinary.",
       },
     },
@@ -137,8 +137,8 @@ export const PROJECTS = [
       id: "Pengembang Frontend · Solo",
     },
     description: {
-      en: "Personal timer workspace for deep work, study, workout rest, and custom routines. Persists target timestamps so timers stay accurate across page refreshes, tab backgrounding, and restarts.",
-      id: "Ruang kerja timer pribadi untuk deep work, belajar, istirahat olahraga, dan rutinitas kustom. Menyimpan target timestamp agar timer tetap akurat meski halaman di-refresh, di-background, atau dimulai ulang.",
+      en: "Personal timer workspace for deep work, study, workout rest, and custom routines. Saves end timestamps so timers stay accurate when you refresh, switch tabs, or reopen the browser.",
+      id: "Ruang kerja timer pribadi untuk deep work, belajar, istirahat olahraga, atau rutinitas lain. Waktu akhir tiap timer disimpan sehingga hitungannya tetap tepat meski halaman dimuat ulang, tab ditinggal, atau browser ditutup lalu dibuka lagi.",
     },
     tags: ["React", "Zustand", "Tailwind CSS", "PWA"],
     liveUrl: "https://tempototime.netlify.app/",
@@ -147,7 +147,7 @@ export const PROJECTS = [
     caseStudy: {
       problem: {
         en: "Browser timers drift or reset whenever a tab sleeps in the background, refreshes, or closes mid-session.",
-        id: "Timer browser sering meleset atau ter-reset saat tab tidur di latar belakang, di-refresh, atau ditutup.",
+        id: "Timer di browser sering meleset atau kembali ke awal saat tab tidak aktif, halaman dimuat ulang, atau browser ditutup.",
       },
       architecture: {
         en: "React 18 + Zustand persisted to localStorage, vite-plugin-pwa, Page Visibility API resync, and Notifications API alerts.",
@@ -155,7 +155,7 @@ export const PROJECTS = [
       },
       challenge: {
         en: "Computing remaining time from stored end timestamps instead of relying on setInterval ticks so throttling and reloads never cause drift.",
-        id: "Menghitung sisa waktu dari timestamp akhir tersimpan alih-alih mengandalkan interval tick agar tetap akurat saat throttling atau reload.",
+        id: "Sisa waktu dihitung dari waktu selesai yang tersimpan, bukan hanya mengandalkan setInterval, supaya tetap tepat saat browser melambatkan tab atau halaman dimuat ulang.",
       },
     },
     demoAccess: null,
@@ -196,7 +196,7 @@ export const PROJECTS = [
       id: "Pengembang Frontend · Proyek Latihan",
     },
     description: {
-      en: "Frontend-only POS and operations prototype for a noodle shop workflow: ordering with toppings, low-stock alerts, receipt history, and daily summaries persisted in localStorage.",
+      en: "Frontend-only POS and operations prototype for a noodle shop workflow: ordering with toppings, low-stock alerts, receipt history, and daily summaries saved in localStorage.",
       id: "Prototipe POS dan operasional frontend untuk alur kedai mi: pemesanan dengan topping, peringatan stok menipis, riwayat struk, dan ringkasan harian yang disimpan di localStorage.",
     },
     tags: ["React", "TypeScript", "Tailwind CSS", "Radix UI", "Framer Motion"],
@@ -206,15 +206,15 @@ export const PROJECTS = [
     caseStudy: {
       problem: {
         en: "Practice fast counter workflows (menu toppings, cart, restock alerts, pending/completed receipts) in strict TypeScript before adding a backend.",
-        id: "Melatih alur kasir cepat (topping menu, keranjang, peringatan restock, struk pending/selesai) dengan TypeScript ketat sebelum membangun backend.",
+        id: "Latihan merancang alur kasir cepat (pilihan topping, keranjang, pengingat stok menipis, dan status tagihan) dengan tipe data TypeScript sebelum masuk ke tahap backend.",
       },
       architecture: {
         en: "React 19 + TypeScript 5.9, Tailwind CSS, Radix UI, Framer Motion, and browser localStorage persistence (no backend; backend + PostgreSQL built later in PadiPOS).",
         id: "React 19 + TypeScript 5.9, Tailwind CSS, Radix UI, Framer Motion, dan persistensi localStorage (tanpa backend; backend + PostgreSQL dibangun di PadiPOS).",
       },
       challenge: {
-        en: "Keeping cart totals, inventory restocks, and receipts consistent across typed React contexts while clearly scoping it as a frontend prototype.",
-        id: "Menjaga konsistensi total keranjang, restock inventaris, dan struk lintas context bertipe sambil membatasi ruang lingkup sebagai prototipe frontend.",
+        en: "Keeping cart totals, inventory restocks, and receipts in sync across typed React contexts without a backend.",
+        id: "Menjaga total keranjang, pembaruan stok, dan riwayat struk tetap sinkron di state React tanpa dukungan backend.",
       },
     },
     demoAccess: {
