@@ -62,7 +62,9 @@ ENERGY 2 / RHYTHM 2 / MOTION 2
   Informatics graduate (UMMI, graduation year intentionally omitted), bootcamp
   Best Graduate 2026. No uptime claims, no user counts, no percentages.
 - Project screenshots in `src/assets/screenshots` are real captures of PadiPOS,
-  Tempo, and Warmindo Ops.
+  Tempo, and Warmindo Ops. Previews use `2:1` frames with `object-contain` on
+  `panel-soft` and a `6/6` desktop card split so wide captures (`960x465` and
+  `960x397`) display without horizontal clipping.
 - Demo credentials shown in `ProjectModal` come directly from each repository's
   README (PadiPOS seed accounts and Warmindo Ops mock local PINs).
 - Certificates come from real scanned documents in `src/assets/certs`; Credly badges

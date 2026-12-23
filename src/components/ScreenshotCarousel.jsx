@@ -98,7 +98,7 @@ export default function ScreenshotCarousel({
 
   if (total === 0) {
     return (
-      <div className="aspect-[16/10] w-full border border-edge">
+      <div className="aspect-[2/1] w-full border border-edge bg-panel-soft">
         <PreviewPlaceholder accent={accent} />
       </div>
     );
@@ -115,7 +115,7 @@ export default function ScreenshotCarousel({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
-        className="relative aspect-[16/10] w-full cursor-grab touch-pan-y overflow-hidden border border-edge ring-1 ring-inset ring-black/10 select-none active:cursor-grabbing dark:ring-white/10"
+        className="relative aspect-[2/1] w-full cursor-grab touch-pan-y overflow-hidden border border-edge bg-panel-soft ring-1 ring-inset ring-black/10 select-none active:cursor-grabbing dark:ring-white/10"
       >
         <div
           className="flex h-full"
@@ -142,9 +142,9 @@ export default function ScreenshotCarousel({
                     ? shot.alt
                     : (shot.alt?.[lang] ?? shot.alt?.en ?? "")
                 }
-                width="1280"
-                height="800"
-                className="pointer-events-none h-full w-full object-cover object-top"
+                width="960"
+                height="480"
+                className="pointer-events-none h-full w-full object-contain"
                 loading={i === 0 ? "eager" : "lazy"}
                 draggable={false}
                 tabIndex={i !== index ? -1 : undefined}

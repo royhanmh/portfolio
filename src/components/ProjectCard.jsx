@@ -7,7 +7,7 @@ export default function ProjectCard({ project, onOpen }) {
 
   return (
     <article className="group grid grid-cols-1 items-center gap-6 border border-edge bg-panel p-6 transition-colors hover:border-edge-strong md:grid-cols-12">
-      <div className="w-full md:col-span-5">
+      <div className="w-full md:col-span-6">
         <ScreenshotCarousel
           screenshots={project.screenshots}
           accent={project.accent}
@@ -16,7 +16,7 @@ export default function ProjectCard({ project, onOpen }) {
         />
       </div>
 
-      <div className="flex flex-col justify-between gap-4 md:col-span-7">
+      <div className="flex flex-col justify-between gap-4 md:col-span-6">
         <div>
           <p className="font-mono text-xs text-brand-bright">
             PROJECT {project.id} · {project.role[lang]}
