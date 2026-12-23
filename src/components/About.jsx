@@ -1,12 +1,11 @@
-import { Terminal, Package, GraduationCap, MapPin } from "lucide-react";
+import { Award, GraduationCap, Terminal } from "lucide-react";
 import { STATS } from "../data/portfolioData";
 import { useLang } from "../i18n/useLang";
 
 const STAT_ICONS = {
   terminal: Terminal,
-  package: Package,
+  award: Award,
   graduation: GraduationCap,
-  mapPin: MapPin,
 };
 
 export default function About({ onNavigate }) {

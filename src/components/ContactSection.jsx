@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, Github, Instagram, Linkedin } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2, Github, Linkedin } from "lucide-react";
 import { PROFILE } from "../data/portfolioData";
 import { useLang } from "../i18n/useLang";
 
 const SOCIAL_ICONS = {
   GitHub: Github,
   LinkedIn: Linkedin,
-  Instagram: Instagram,
+  Credly: Award,
 };
 
 export default function ContactSection() {

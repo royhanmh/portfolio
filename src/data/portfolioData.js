@@ -34,7 +34,10 @@ export const PROFILE = {
   socials: [
     { label: "GitHub", url: "https://github.com/royhanmh" },
     { label: "LinkedIn", url: "https://linkedin.com/in/royhanmh" },
-    { label: "Instagram", url: "https://instagram.com/royhan_zay" },
+    {
+      label: "Credly",
+      url: "https://www.credly.com/users/muhammad-zaynurroyhan/badges",
+    },
   ],
 };
 
@@ -337,9 +340,8 @@ export const BADGES = [
 
 export const STATS = [
   { key: "years", icon: "terminal", value: "3+" },
-  { key: "projects", icon: "package", value: "3" },
+  { key: "degree", icon: "award", value: "Cum Laude" },
   { key: "bootcamp", icon: "graduation", value: "2026" },
-  { key: "location", icon: "mapPin", value: "ID" },
 ];
 
 export const TECH_GROUPS = [

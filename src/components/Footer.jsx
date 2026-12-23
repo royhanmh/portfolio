@@ -1,8 +1,8 @@
-import { Github, Instagram, Linkedin } from "lucide-react";
+import { Award, Github, Linkedin } from "lucide-react";
 import { PROFILE } from "../data/portfolioData";
 import { useLang } from "../i18n/useLang";
 
-const FOOTER_ICONS = { GitHub: Github, LinkedIn: Linkedin, Instagram: Instagram };
+const FOOTER_ICONS = { GitHub: Github, LinkedIn: Linkedin, Credly: Award };
 
 export default function Footer() {
   const { t } = useLang();
