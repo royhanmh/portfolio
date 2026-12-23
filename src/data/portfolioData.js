@@ -64,16 +64,16 @@ export const PROJECTS = [
     accent: "pos",
     caseStudy: {
       problem: {
-        en: "Small retail counters need one web POS where admins manage inventory and reports while cashiers process orders, without exposing admin routes or storing auth tokens in readable browser storage.",
-        id: "Operasional toko kecil memerlukan satu aplikasi POS web yang memisahkan pengelolaan inventaris admin dari transaksi kasir, tanpa membuka rute admin atau menyimpan token autentikasi di storage browser yang mudah dibaca.",
+        en: "Separate admin catalog/reporting from cashier checkout in one POS without exposing admin routes or browser-readable tokens.",
+        id: "Memisahkan katalog dan laporan admin dari kasir dalam satu POS tanpa membuka rute admin atau token yang mudah dibaca browser.",
       },
       architecture: {
-        en: "React 19 frontend paired with an Express 5 REST API, Sequelize migrations and seed scripts on PostgreSQL, Joi validation, bcryptjs hashing, HttpOnly cookie JWT sessions, Cloudinary product image uploads, and PDF/XLSX report exports.",
-        id: "Frontend React 19 terhubung ke REST API Express 5, migrasi dan seed Sequelize di PostgreSQL, validasi Joi, hashing bcryptjs, sesi JWT di cookie HttpOnly, unggah gambar produk via Cloudinary, serta ekspor laporan PDF/XLSX.",
+        en: "React 19 + Express 5 REST API, PostgreSQL + Sequelize migrations/seeds, Joi validation, bcryptjs, HttpOnly JWT cookies, Cloudinary uploads, and PDF/XLSX export.",
+        id: "React 19 + REST API Express 5, PostgreSQL + migrasi/seed Sequelize, validasi Joi, bcryptjs, cookie JWT HttpOnly, unggah Cloudinary, dan ekspor PDF/XLSX.",
       },
       challenge: {
-        en: "Auditing and enforcing RBAC across separate /dashboard/* (admin) and /kasir/* (cashier) routes and API middlewares, restoring sessions across refreshes, creating inactive admin accounts without overwriting the active cookie, and wiring Cloudinary object storage.",
-        id: "Meninjau dan menerapkan RBAC di rute terpisah /dashboard/* (admin) dan /kasir/* (kasir) beserta middleware API, menjaga sesi saat refresh, membuat akun admin baru tanpa menimpa cookie aktif, serta mengintegrasikan object storage Cloudinary.",
+        en: "Enforcing RBAC across /dashboard/* and /kasir/* routes and API middlewares, restoring sessions on refresh, creating inactive admins without overwriting cookies, and wiring Cloudinary.",
+        id: "Menerapkan RBAC di rute /dashboard/* dan /kasir/* beserta middleware API, menjaga sesi saat refresh, membuat admin baru tanpa menimpa cookie, dan integrasi Cloudinary.",
       },
     },
     demoAccess: {
@@ -146,16 +146,16 @@ export const PROJECTS = [
     accent: "timer",
     caseStudy: {
       problem: {
-        en: "Browser-based timers often drift or reset when a tab sleeps in the background, reloads, or closes mid-session.",
-        id: "Timer berbasis browser sering meleset atau ter-reset saat tab tidur di latar belakang, dimuat ulang, atau ditutup di tengah sesi.",
+        en: "Browser timers drift or reset whenever a tab sleeps in the background, refreshes, or closes mid-session.",
+        id: "Timer browser sering meleset atau ter-reset saat tab tidur di latar belakang, di-refresh, atau ditutup.",
       },
       architecture: {
-        en: "React 18 + Zustand store persisted in localStorage, packaged with vite-plugin-pwa, using the Page Visibility API to resync active timers and the Notifications API for completion alerts.",
-        id: "React 18 + store Zustand yang disimpan di localStorage, dikemas dengan vite-plugin-pwa, memanfaatkan Page Visibility API untuk sinkronisasi ulang timer aktif dan Notifications API untuk pengingat selesai.",
+        en: "React 18 + Zustand persisted to localStorage, vite-plugin-pwa, Page Visibility API resync, and Notifications API alerts.",
+        id: "React 18 + Zustand dengan persistensi localStorage, vite-plugin-pwa, sinkronisasi Page Visibility API, dan notifikasi selesai.",
       },
       challenge: {
-        en: "Deriving remaining duration from stored end timestamps rather than trusting setInterval ticks alone, keeping countdown accuracy intact across browser throttling and restarts.",
-        id: "Menghitung sisa waktu dari timestamp akhir yang tersimpan alih-alih hanya mengandalkan interval tick, sehingga akurasi hitungan mundur terjaga saat browser melakukan throttling atau restart.",
+        en: "Computing remaining time from stored end timestamps instead of relying on setInterval ticks so throttling and reloads never cause drift.",
+        id: "Menghitung sisa waktu dari timestamp akhir tersimpan alih-alih mengandalkan interval tick agar tetap akurat saat throttling atau reload.",
       },
     },
     demoAccess: null,
@@ -205,16 +205,16 @@ export const PROJECTS = [
     accent: "warmindo",
     caseStudy: {
       problem: {
-        en: "Practicing fast food-counter workflows (menu customization, cart state, restock actions, and pending/completed bills) with strict TypeScript data models before building a backend service.",
-        id: "Melatih alur operasional kasir kuliner cepat (kustomisasi menu, keranjang, restock, dan tagihan pending/selesai) dengan model data TypeScript yang ketat sebelum membangun layanan backend.",
+        en: "Practice fast counter workflows (menu toppings, cart, restock alerts, pending/completed receipts) in strict TypeScript before adding a backend.",
+        id: "Melatih alur kasir cepat (topping menu, keranjang, peringatan restock, struk pending/selesai) dengan TypeScript ketat sebelum membangun backend.",
       },
       architecture: {
-        en: "React 19 + TypeScript 5.9, Tailwind CSS, Radix UI primitives, and Framer Motion, with client-side admin/cashier role views and browser localStorage persistence (no backend; backend auth and PostgreSQL were later built in PadiPOS).",
-        id: "React 19 + TypeScript 5.9, Tailwind CSS, primitif Radix UI, dan Framer Motion, dengan tampilan peran admin/kasir di sisi klien dan persistensi localStorage (tanpa backend; autentikasi backend dan PostgreSQL kemudian dibangun di PadiPOS).",
+        en: "React 19 + TypeScript 5.9, Tailwind CSS, Radix UI, Framer Motion, and browser localStorage persistence (no backend; backend + PostgreSQL built later in PadiPOS).",
+        id: "React 19 + TypeScript 5.9, Tailwind CSS, Radix UI, Framer Motion, dan persistensi localStorage (tanpa backend; backend + PostgreSQL dibangun di PadiPOS).",
       },
       challenge: {
-        en: "Keeping cart totals, inventory restocks, and transaction receipts consistent across typed client contexts while scoping the app clearly as a frontend UX prototype.",
-        id: "Menjaga konsistensi total keranjang, restock inventaris, dan struk transaksi lintas context bertipe di sisi klien sambil membatasi ruang lingkup secara jujur sebagai prototipe UX frontend.",
+        en: "Keeping cart totals, inventory restocks, and receipts consistent across typed React contexts while clearly scoping it as a frontend prototype.",
+        id: "Menjaga konsistensi total keranjang, restock inventaris, dan struk lintas context bertipe sambil membatasi ruang lingkup sebagai prototipe frontend.",
       },
     },
     demoAccess: {

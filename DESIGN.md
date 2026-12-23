@@ -26,8 +26,9 @@ hero and project previews so the page reads as one system.
 - Tech stack: grouped into 3 balanced 4-item layers (Frontend, Backend & Data,
   Auth / Storage & Tools) so desktop (4x1) and mobile (2x2) grids have zero
   orphan cards and immediately communicate fullstack scope (R-05).
-- Project modal: progressive disclosure case study (problem, architecture, key
-  challenge) plus copyable demo credentials for PadiPOS and Warmindo Ops.
+- Project modal: omits the duplicate screenshot carousel (already browsable on
+  `ProjectCard`) and uses a fixed header/footer with a 2-column desktop split so
+  case-study details and demo access fit one desktop viewport without scrolling.
   Opacity plus a 2 percent scale over 220ms, because a surface that teleports
   breaks the spatial story of the HUD frame.
 - Certificates: a credential is a document, so the section uses a dynamic-length
